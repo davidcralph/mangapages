@@ -77,6 +77,7 @@ export default function App() {
           <h2 className='subtitle'>{resultsText()}</h2>
             {mangaResults.map(manga => {
               const site = getSite(manga.site);
+              const slug = manga.title.toLowerCase().replaceAll(' ', '-');
               return (
                 <div className='card' key={manga.title}>
                   <div className='card-content'>
@@ -88,7 +89,7 @@ export default function App() {
                           </a>
                       </div>
                       <br/>
-                      <a className='mal-info' href='https://google.com'>MyAnimeList</a>
+                      <a className='mal-info' href={'https://manga.ohlookitsderpy.workers.dev/mal/' + slug}>MyAnimeList</a>
                     </div>
                   </div>
                 </div>
@@ -99,18 +100,19 @@ export default function App() {
             <div className='recommended-row'>
               {mangaResults.sort(() => Math.random() - 0.5).slice(-4).map(manga => {
                 const site = getSite(manga.site);
+                const slug = manga.title.toLowerCase().replaceAll(' ', '-');
                 return (
                   <div className='card' key={manga.title}>
                     <div className='card-content'>
                       <div className='content'>
                         <span>{manga.title}</span>
                         <div className='wheretoview'>
-                          <a href={site.url + manga.title.toLowerCase().replaceAll(' ', '-')}>
+                          <a href={site.url + slug}>
                             <img src={site.icon} alt={manga.site + ' icon'}/>
                           </a>
                         </div>
                         <br/>
-                        <a className='mal-info' href='https://google.com'>MyAnimeList</a>
+                        <a className='mal-info' href={'https://manga.ohlookitsderpy.workers.dev/mal/' + slug}>MyAnimeList</a>
                       </div>
                     </div>
                   </div>
