@@ -1,43 +1,126 @@
 import React, { useState } from 'react';
 
-import manga from './viz.json';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 
-import './index.css'
+import viz from './viz.json';
+import crunchy from './crunchy.json';
 
-function App() {
+import './index.scss';
+
+export default function App() {
   const [query, updateQuery] = useState('');
 
   let newArray = [];
-  manga.forEach(item => {
-    newArray.push(item.title)
+  viz.forEach(item => {
+    newArray.push({
+      title: item.title,
+      site: 'viz'
+    });
   });
 
-  const mangaResults = query ? newArray.filter(element => element.toLowerCase().includes(query.toLowerCase())): newArray.slice(-10)
+  crunchy.forEach(item => {
+    newArray.push({
+      title: item.title,
+      site: 'crunchy'
+    });
+  });
+
+  const mangaResults = query ? newArray.filter(element => element.title.toLowerCase().includes(query.toLowerCase())) : newArray
 
   function onSearch({ currentTarget }) {
     updateQuery(currentTarget.value);
   }
 
+  function resultsText() {
+    if (mangaResults.length === 0) {
+      return 'No manga found';
+    }
+
+    if (mangaResults.length === 1) {
+      return '1 result';
+    }
+
+    return mangaResults.length + ' results';
+  }
+
+  function getSite(name) {
+    if (name === 'viz') {
+      return {
+        url: 'https://www.viz.com/',
+        urlpart2: '',
+        icon: 'https://www.viz.com/favicon/apple-touch-icon.png'
+      }
+    } else if (name === 'crunchy') {
+      return {
+        url: 'https://www.crunchyroll.com/comics/manga/',
+        urlpart2: '/volumes',
+        icon: 'https://upload.wikimedia.org/wikipedia/commons/0/08/Crunchyroll_Logo.png'
+      }
+    }
+  }
+
   return (
     <>
-      <div className="container">
-        <h1>📖 Manga</h1>
-        <form className="search">
-          <label>Search</label>
-          <input type="text" value={query} onChange={onSearch} />
-        </form>
-       <div class='results'>
-         {mangaResults.map(manga => {
-            return (
-              <div class='result'>
-                <h4>{manga}</h4>
-              </div>
-            )
-          })}
-       </div>
-      </div>
+      <section className='hero is-info is-large header-image'>
+        <Navbar/>
+        <div className='hero-body'>
+          <div className='container has-text-centered'>
+            <h1 className='title'>Search for a manga...</h1>
+            <input className='input' type='search' value={query} onChange={onSearch} placeholder='Tokyo Ghoul' />
+          </div>
+        </div>
+      </section>
+      <section className='section'>
+        <div className='mangaresults'>
+          {query ? <>
+          <h2 className='subtitle'>{resultsText()}</h2>
+            {mangaResults.map(manga => {
+              const site = getSite(manga.site);
+              return (
+                <div className='card' key={manga.title}>
+                  <div className='card-content'>
+                    <div className='content'>
+                      <span>{manga.title}</span>
+                      <div className='wheretoview'>
+                          <a href={site.url + manga.title.toLowerCase().replaceAll(' ', '-')}>
+                            <img src={site.icon} alt={manga.site + ' icon'}/>
+                          </a>
+                      </div>
+                      <br/>
+                      <a className='mal-info' href='https://google.com'>MyAnimeList</a>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </> : <>
+            <h2 className='subtitle'>Random Manga</h2>
+            <div className='recommended-row'>
+              {mangaResults.sort(() => Math.random() - 0.5).slice(-4).map(manga => {
+                const site = getSite(manga.site);
+                return (
+                  <div className='card' key={manga.title}>
+                    <div className='card-content'>
+                      <div className='content'>
+                        <span>{manga.title}</span>
+                        <div className='wheretoview'>
+                          <a href={site.url + manga.title.toLowerCase().replaceAll(' ', '-')}>
+                            <img src={site.icon} alt={manga.site + ' icon'}/>
+                          </a>
+                        </div>
+                        <br/>
+                        <a className='mal-info' href='https://google.com'>MyAnimeList</a>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </>}
+        </div>
+      </section>
+      <Footer/>
     </>
   );
 }
-
-export default App;
