@@ -1,6 +1,5 @@
 module.exports = ({
-    server,
-    data
+    server
 }) => {
     server.get('/', () => {
         return {

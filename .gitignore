@@ -1,4 +1,5 @@
 # Folders
+build/
 .vscode/
 node_modules/
 
