@@ -45,6 +45,7 @@ export default class App extends React.PureComponent {
     if (!this.state.resultsDone && this.state.mangaResults === 0) {
       return 'Loading...';
     }
+
     if (this.state.mangaResults.length === 0) {
       return 'No manga found';
     }
