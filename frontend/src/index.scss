@@ -11,6 +11,7 @@
 
 .section {
   background-color: rgb(238, 238, 238);
+  min-height: 33vh;
 }
 
 .wheretoview {
@@ -23,7 +24,7 @@
 }
 
 .header-image {
-  background-image: url('https://cdn.discordapp.com/attachments/701854785946517558/867457965765951549/bg.jpg');
+  background-image: url('https://ik.imagekit.io/david/manga/bg.jpg');
   background-position: center center;
   background-repeat: no-repeat;
   background-attachment: fixed;
@@ -46,7 +47,7 @@
   color: white !important;
 }
 
-.content {
+.card-content {
   span {
     cursor: default;
   }
