@@ -1,10 +1,11 @@
-const router = require('express').Router();
-
-module.exports = (data) => {
-    router.get('/search', (req, res) => {
-        const mangaResults = req.query.input ? data.filter(element => element.title.toLowerCase().includes(req.query.input.toLowerCase())) : { message: 'input query required' };
-        return res.json(mangaResults);
+module.exports = ({
+    server,
+    data
+}) => {
+    server.get('/search', (req) => {
+        const mangaResults = req.query.input ? data.filter(element => element.title.toLowerCase().includes(req.query.input.toLowerCase())) : {
+            message: 'input query required'
+        };
+        return mangaResults;
     });
-
-    return router;
 }
