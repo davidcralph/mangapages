@@ -3,7 +3,10 @@ import React from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 
-import './index.scss';
+import getSiteURL from './modules/getSiteURL';
+import * as Constants from './modules/constants';
+
+import './scss/index.scss';
 
 export default class App extends React.PureComponent {
   constructor(props) {
@@ -18,11 +21,20 @@ export default class App extends React.PureComponent {
   }
 
   async onSearch(query) {
+    if (!query) {
+      return this.setState({
+        query: query
+      });
+    }
+
+    // set query first
     this.setState({
       query: query,
       resultsDone: false
     });
-    const mangaResults = await (await fetch(`http://localhost:80/search?input=${query}`)).json();
+
+    const mangaResults = await (await fetch(`${Constants.API_URL}/search?input=${query}`)).json();
+
     this.setState({
       mangaResults: mangaResults,
       resultsDone: true
@@ -30,7 +42,7 @@ export default class App extends React.PureComponent {
   }
 
   async getData() {
-    const random = await (await fetch('http://localhost:80/random')).json();
+    const random = await (await fetch(Constants.API_URL + '/random')).json();
     this.setState({ 
       random: random,
       done: true 
@@ -57,28 +69,6 @@ export default class App extends React.PureComponent {
     return this.state.mangaResults.length + ' results';
   }
 
-  getSite(name) {
-    switch (name) {
-      case 'viz':
-        return {
-          url: 'https://www.viz.com/',
-          urlpart2: ''
-        }
-      case 'inky':
-        return {
-          url: 'https://www.nintendo.com/games/detail/inkypen-switch/',
-          urlpart2: ''
-        }
-      case 'netcomics':
-        return {
-          url: 'https://www.netcomics.com/us/comic/',
-          urlpart2: ''
-        }
-      default:
-        break;
-    }
-  }
-
   render() {
     return (
       <>
@@ -96,7 +86,7 @@ export default class App extends React.PureComponent {
             {this.state.query ? <>
             <h2 className='subtitle'>{this.resultsText()}</h2>
               {this.state.mangaResults.map(manga => {
-                const site = this.getSite(manga.site);
+                const site = getSiteURL(manga.site);
                 const slug = manga.title.toLowerCase().replaceAll(' ', '-');
                 return (
                   <div className='card' key={manga.title + manga.site}>
@@ -104,11 +94,11 @@ export default class App extends React.PureComponent {
                         <span>{manga.title}</span>
                         <div className='wheretoview'>
                             <a href={site.url + manga.title.toLowerCase().replaceAll(' ', '-')}>
-                              <img src={'https://ik.imagekit.io/david/manga/logos/' + manga.site + '.png'} alt={manga.site + ' icon'}/>
+                              <img src={Constants.CDN_URL + '/logos/' + manga.site + '.png'} alt={manga.site + ' icon'}/>
                             </a>
                         </div>
                         <br/>
-                        <a className='mal-info' href={'https://manga.ohlookitsderpy.workers.dev/mal/' + slug}>MyAnimeList</a>
+                        <a className='mal-info' href={Constants.MAL_URL + '/mal/' + slug}>MyAnimeList</a>
                       </div>
                   </div>
                 )
@@ -117,7 +107,7 @@ export default class App extends React.PureComponent {
               <h2 className='subtitle'>Random Manga</h2>
               <div className='recommended-row'>
                 {this.state.random.length > 0 ? this.state.random.map(manga => {
-                  const site = this.getSite(manga.site);
+                  const site = getSiteURL(manga.site);
                   const slug = manga.title.toLowerCase().replaceAll(' ', '-');
                   return (
                     <div className='card' key={manga.title}>
@@ -125,11 +115,11 @@ export default class App extends React.PureComponent {
                           <span>{manga.title}</span>
                           <div className='wheretoview'>
                             <a href={site.url + slug}>
-                              <img src={'https://ik.imagekit.io/david/manga/logos/' + manga.site + '.png'} alt={manga.site + ' icon'}/>
+                              <img src={Constants.CDN_URL + '/logos/' + manga.site + '.png'} alt={manga.site + ' icon'}/>
                             </a>
                           </div>
                           <br/>
-                          <a className='mal-info' href={'https://manga.ohlookitsderpy.workers.dev/mal/' + slug}>MyAnimeList</a>
+                          <a className='mal-info' href={Constants.MAL_URL + '/mal/' + slug}>MyAnimeList</a>
                         </div>
                     </div>
                   )
