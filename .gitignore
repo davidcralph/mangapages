@@ -4,7 +4,9 @@ build/
 node_modules/
 
 # Files
+*.log
 yarn.lock
 data.json
+config.json
 crawlinterval.txt
 package-lock.json

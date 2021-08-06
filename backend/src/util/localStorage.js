@@ -11,4 +11,4 @@ module.exports = class LocalStorage {
     static setItem(key, value) {
         fs.writeFileSync(`./${key}.txt`, String(value));
     }
-}
+};

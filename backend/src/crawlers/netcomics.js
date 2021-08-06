@@ -5,9 +5,9 @@ module.exports = async () => {
     let newArray = [];
     object.data.forEach(item => {
         newArray.push({
-          title: item.title_name,
-          site: 'netcomics'
+            title: item.title_name,
+            site: 'netcomics'
         });
     });
     return newArray;
-}
+};

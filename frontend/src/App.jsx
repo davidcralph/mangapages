@@ -69,10 +69,10 @@ export default class App extends React.PureComponent {
           url: 'https://www.nintendo.com/games/detail/inkypen-switch/',
           urlpart2: ''
         }
-      case 'crunchy':
+      case 'netcomics':
         return {
-          url: 'https://www.crunchyroll.com/comics/manga/',
-          urlpart2: '/volumes'
+          url: 'https://www.netcomics.com/us/comic/',
+          urlpart2: ''
         }
       default:
         break;

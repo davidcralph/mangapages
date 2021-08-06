@@ -4,15 +4,16 @@ const viz = require('../crawlers/viz.js');
 const inky = require('../crawlers/inky.js');
 const netcomics = require('../crawlers/netcomics.js');
 
-module.exports = async () => {
+module.exports = async (log) => {
     let newArray = [];
     newArray = newArray.concat(await viz());
-    console.log('viz done');
+    log.info('Crawl Viz done');
     newArray = newArray.concat(await inky());
-    console.log('inky done');
+    log.info('Crawl Inky done');
     newArray = newArray.concat(await netcomics());
-    console.log('netcomics done');
+    log.info('Crawl Netcomics done');
 
     fs.writeFileSync('./data.json', JSON.stringify(newArray));
+    log.info('Crawl write file done');
     Promise.resolve('Success');
-}
+};

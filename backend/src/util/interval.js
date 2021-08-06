@@ -27,4 +27,4 @@ module.exports = function(callback, interval, name) {
       setInterval(executeCallback, interval);
     }
     localStorage.setItem(key, now);
-}
+};
