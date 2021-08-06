@@ -50,16 +50,10 @@ export default class Navbar extends React.PureComponent {
             </div>
             <div id='navbarmobile' className='navbar-menu'>
               <div className='navbar-end'>
-                <a className='navbar-item'>
-                  Home
-                </a>
-                <a className='navbar-item'>
-                  About
-                </a>
-                <a className='navbar-item'>
+                <a className='navbar-item' href='https://docs.davidjcralph.co.uk/#/manga'>
                   Docs
                 </a>
-                <a className='navbar-item'>
+                <a className='navbar-item' href='https://github.com/davidjcralph/mangapages'>
                   GitHub
                 </a>
                 <a className='navbar-item' onClick={this.changeTheme}>

@@ -1,14 +1,19 @@
 // get data
 const Interval = require('./util/interval.js');
 const crawl = require('./util/crawl.js');
+const fs = require('fs');
 
-let data = require('./util/data.json');
+if (!fs.existsSync('./data.json')) { 
+    fs.writeFileSync('./data.json', '[]');
+}
+
+let data = require('./data.json');
 
 Interval(() => {
     console.log('start crawl');
     crawl().then(() => {
-        delete require.cache[require.resolve('./util/data.json')];
-        data = require('./util/data.json');
+        delete require.cache[require.resolve('./data.json')];
+        data = require('./data.json');
         console.log('finish crawl');
     });
  }, Number(604800000), 'crawl');
