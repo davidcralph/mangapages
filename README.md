@@ -14,6 +14,7 @@ I built Manga Pages to solve the issue of finding which legal service provides a
 ## Supported Websites
 * [Crunchyroll](https://www.crunchyroll.com)
 * [Inky Pen](https://inky-pen.com)
+* [MangaPlus](https://mangaplus.shueisha.co.jp/updates)
 * [NETCOMICS](https://www.netcomics.com/)
 * [VIZ](https://www.viz.com)
 
