@@ -1,6 +1,8 @@
 const puppeteer = require('puppeteer-extra');
+const StealthPlugin = require('puppeteer-extra-plugin-stealth');
 const BlockResourcesPlugin = require('puppeteer-extra-plugin-block-resources');
 
+puppeteer.use(StealthPlugin());
 puppeteer.use(BlockResourcesPlugin(new Set(['image', 'stylesheet', 'script', 'font'])));
 
 module.exports = async () => {

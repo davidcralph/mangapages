@@ -11,6 +11,7 @@ module.exports = async () => {
     const browser = await puppeteer.launch();
     const page = await browser.newPage();
     await page.goto('https://www.crunchyroll.com/comics/manga/alpha?group=all');
+    // todo: stop using cheerio
     const $ = cheerio.load(await page.content());
 
     let newArray = [];

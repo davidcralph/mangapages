@@ -12,6 +12,7 @@ I built Manga Pages to solve the issue of finding which legal service provides a
 📈 Database updated weekly to always show the latest manga
 
 ## Supported Websites
+* [Azuki](https://www.azuki.co/)
 * [Crunchyroll](https://www.crunchyroll.com)
 * [Inky Pen](https://inky-pen.com)
 * [MangaPlus](https://mangaplus.shueisha.co.jp/updates)
@@ -20,15 +21,17 @@ I built Manga Pages to solve the issue of finding which legal service provides a
 
 *and more soon!*
 
-## Roadmap
+## Future ideas
 * More services
 * Support for multiple regions (currently only been testing United Kingdom but content may be available elsewhere)
 * PWA (Progressive-Web-App) support
 * Developer API
+* Checkbox for only showing free websites
+* List services that provide physical copies
 * Support for more than just manga
 
 ## Notice
-The backend is currently not opensource and most likely won't be for some time due (it's a bit of a mess!). Please be assured that it respects all ratelimits of the websites supported. If you're interested in seeing the MyAnimeList worker source code, you can find it in a Gist [here](https://gist.github.com/davidjcralph/3f11238b1b0d11be3fd0b85d3105349e). If you wish to make your own backend, all you really need is a ``/random`` and ``/search`` route that returns an array like this:
+The backend is currently not opensource and most likely won't be for some time due (it's a bit of a mess!). If you're interested in seeing the MyAnimeList worker source code, you can find it in a Gist [here](https://gist.github.com/davidjcralph/3f11238b1b0d11be3fd0b85d3105349e). If you wish to make your own backend, all you really need is a ``/random`` and ``/search`` route that returns an array like this:
 ```json
 [
     {

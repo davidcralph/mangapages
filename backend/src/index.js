@@ -14,6 +14,8 @@ if (!fs.existsSync('./data.json')) {
     this.log.info('Created data.json file');
 }
 
+crawl(log);
+
 let data = require('./data.json');
 
 // in theory, this should get new data every week. 

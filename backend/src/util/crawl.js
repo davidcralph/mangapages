@@ -5,6 +5,7 @@ const inky = require('../crawlers/inky.js');
 const netcomics = require('../crawlers/netcomics.js');
 const crunchy = require('../crawlers/crunchyroll.js');
 const mangaplus = require('../crawlers/mangaplus.js');
+const azuki = require('../crawlers/azuki.js');
 
 module.exports = async (log) => {
     let newArray = [];
@@ -18,6 +19,8 @@ module.exports = async (log) => {
     log.info('Crawl Crunchyroll done');
     newArray = newArray.concat(await mangaplus());
     log.info('Crawl MangaPlus done');
+    newArray = newArray.concat(await azuki());
+    log.info('Crawl Azuki done');
 
     fs.writeFileSync('./data.json', JSON.stringify(newArray));
     log.info('Crawl write file done');
