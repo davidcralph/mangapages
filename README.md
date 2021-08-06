@@ -12,9 +12,10 @@ I built Manga Pages to solve the issue of finding which legal service provides a
 📈 Database updated weekly to always show the latest manga
 
 ## Supported Websites
-* [VIZ](https://www.viz.com)
+* [Crunchyroll](https://www.crunchyroll.com)
 * [Inky Pen](https://inky-pen.com)
 * [NETCOMICS](https://www.netcomics.com/)
+* [VIZ](https://www.viz.com)
 
 *and more soon!*
 
@@ -24,6 +25,21 @@ I built Manga Pages to solve the issue of finding which legal service provides a
 * PWA (Progressive-Web-App) support
 * Developer API
 * Support for more than just manga
+
+## Notice
+The backend is currently not opensource and most likely won't be for some time due (it's a bit of a mess!). Please be assured that it respects all ratelimits of the websites supported. If you're interested in seeing the MyAnimeList worker source code, you can find it in a Gist [here](https://gist.github.com/davidjcralph/3f11238b1b0d11be3fd0b85d3105349e). If you wish to make your own backend, all you really need is a ``/random`` and ``/search`` route that returns an array like this:
+```json
+[
+    {
+        "title": "Hunter x Hunter",
+        "site": "viz"
+    }
+]
+```
+
+## Resources Used
+[yattatachi's legal online manga sites list](https://yattatachi.com/legal-online-manga-sites)
+[wherecanireadmanga.com](https://wherecanireadmanga.com/)
 
 ## License
 [MIT](LICENSE)
