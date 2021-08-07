@@ -19,7 +19,7 @@ export default function RandomManga(props) {
                   </a>
                 </div>
                 <br/>
-                <a className='mal-info' href={Constants.MAL_URL + '/mal/' + slug}>MyAnimeList</a>
+                <a className='mal-info' href={Constants.MAL_URL + '/mal/' + slug} target='_blank' rel='noopener noreferrer'>MyAnimeList</a>
               </div>
             </div>
           );

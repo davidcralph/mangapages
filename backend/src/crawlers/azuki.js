@@ -11,14 +11,13 @@ module.exports = async () => {
     const browser = await puppeteer.launch();
 
     // todo: automate this
-    let currentPages = 6;
+    let currentPages = 4;
     let newArray = [];
 
     for (let i = 0; i < currentPages; i++) {
-        // should make this random to seem less like a bot!
-        sleep(2000);
+        sleep();
         const page = await browser.newPage();
-        await page.goto('https://www.azuki.co/series/' + i);
+        await page.goto('https://www.azuki.co/series/' + (i + 1));
 
         const list = await page.evaluate(() => {
             const titles = document.querySelectorAll('.a-card-link');
@@ -32,7 +31,7 @@ module.exports = async () => {
             });
             return array;
         });
-        newArray.push(list);
+        newArray = newArray.concat(list);
     }
 
     await browser.close();

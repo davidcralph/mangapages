@@ -28,7 +28,7 @@ export default function getSite(name) {
     // todo: fix this because the URLs are different!
     case 'mangaplus':
       return {
-        url: 'https://www.crunchyroll.com/comics/manga/',
+        url: 'https://mangaplus.shueisha.co.jp/titles/',
       }
     default:
       break;

@@ -24,6 +24,7 @@ export default function MangaResults(props) {
       {props.data.map(manga => {
         const site = getSiteURL(manga.site);
         const slug = manga.title.toLowerCase().replaceAll(' ', '-');
+        console.log(manga.site);
         return (
           <div className='card' key={manga.title + manga.site}>
             <div className='card-content'>
@@ -34,7 +35,7 @@ export default function MangaResults(props) {
                 </a>
               </div>
               <br/>
-              <a className='mal-info' href={Constants.MAL_URL + slug}>MyAnimeList</a>
+              <a className='mal-info' href={Constants.MAL_URL + slug} target='_blank' rel='noopener noreferrer'>MyAnimeList</a>
             </div>
           </div>
         );
