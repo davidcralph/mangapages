@@ -27,7 +27,8 @@ export default class App extends React.PureComponent {
   async onSearch(query) {
     if (!query) {
       return this.setState({
-        query: query
+        query: query,
+        resultsDone: false
       });
     }
 
@@ -72,7 +73,7 @@ export default class App extends React.PureComponent {
         <section className='section'>
           <div className='mangaresults'>
             {this.state.query ? 
-            <Results data={this.state.mangaResults} done={this.state.done}/> : 
+            <Results data={this.state.mangaResults} done={this.state.resultsDone}/> : 
             <Random data={this.state.random}/>}
           </div>
         </section>

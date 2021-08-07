@@ -2,15 +2,15 @@ import * as Constants from '../modules/constants';
 
 export default function MangaResults(props) {
   const resultsText = () => {
-    if (!props.done && props.data === 0) {
+    if (props.done === false && props.data.length === 0) {
       return 'Loading...';
     }
     
-    if (props.data === 0) {
+    if (props.data.length === 0) {
       return 'No manga found';
     }
     
-    if (props.data === 1) {
+    if (props.data.length === 1) {
       return '1 result';
     }
     
