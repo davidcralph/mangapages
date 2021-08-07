@@ -6,6 +6,6 @@ module.exports = ({
         const mangaResults = req.query.input ? data.filter(element => element.title && element.title.toLowerCase().includes(req.query.input.toLowerCase())) : {
             message: 'input query required'
         };
-        return mangaResults;
+        return mangaResults.slice(0, 300);
     });
 };

@@ -10,12 +10,14 @@ const bookwalker = require('../crawlers/bookwalker.js');
 
 module.exports = async (log) => {
     let newArray = [];
+    // this is my personal edge user agent
+    const ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/92.0.4515.107 Safari/537.36 Edg/92.0.902.62';
     // node-fetch
-    newArray = newArray.concat(await viz());
+    newArray = newArray.concat(await viz(ua));
     log.info('Crawl Viz done');
-    newArray = newArray.concat(await netcomics());
+    newArray = newArray.concat(await netcomics(ua));
     log.info('Crawl Netcomics done');
-    newArray = newArray.concat(await inky());
+    newArray = newArray.concat(await inky(ua));
     log.info('Crawl Inky done');
 
     // puppeteer
