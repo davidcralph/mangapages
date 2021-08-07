@@ -3,7 +3,7 @@ module.exports = ({
     data
 }) => {
     server.get('/search', (req) => {
-        const mangaResults = req.query.input ? data.filter(element => element.title.toLowerCase().includes(req.query.input.toLowerCase())) : {
+        const mangaResults = req.query.input ? data.filter(element => element.title && element.title.toLowerCase().includes(req.query.input.toLowerCase())) : {
             message: 'input query required'
         };
         return mangaResults;

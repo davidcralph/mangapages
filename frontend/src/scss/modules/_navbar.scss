@@ -1,21 +1,21 @@
 .header-image {
-    background-image: url('https://ik.imagekit.io/david/manga/bg.jpg');
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-size: cover;
+  background-image: url('https://ik.imagekit.io/david/manga/bg.jpg');
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
 }
 
 .input {
-    max-width: 50%;
+  max-width: 50%;
 
-    &::placeholder {
-        color: rgb(145, 145, 145);
-    }
+  &::placeholder {
+    color: rgb(145, 145, 145);
+  }
 }
 
 .navbar-item:hover {
-    background-color: rgb(0, 0, 0, 0.5) !important;
+  background-color: rgb(0, 0, 0, 0.5) !important;
 }
 
 .navbar-burger {
@@ -23,7 +23,7 @@
 }
 
 @media screen and (max-width: 1023px) {
-    .hero.is-info .navbar-menu {
-        background-color: rgb(0, 0, 0, 0.5);
-    }
+  .hero.is-info .navbar-menu {
+    background-color: rgb(0, 0, 0, 0.5);
+  }
 }
