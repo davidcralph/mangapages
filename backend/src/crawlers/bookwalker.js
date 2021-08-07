@@ -8,7 +8,7 @@ puppeteer.use(BlockResourcesPlugin(new Set(['image', 'stylesheet', 'script', 'fo
 
 module.exports = async () => {
     // azuki has no api, unfortunately
-    const browser = await puppeteer.launch({ headless: false });
+    const browser = await puppeteer.launch();
 
     // todo: automate this
     let currentPages = 40;

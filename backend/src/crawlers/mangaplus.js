@@ -28,7 +28,7 @@ module.exports = async () => {
            newArray.push({
               title: div.querySelector('.AllTitle-module_title_20PzS').innerText,
               site: 'mangaplus',
-              id: div.querySelector('.AllTitle-module_image_JIEI9').src.split('/title/')[1].split('/')[0]
+              url: 'https://mangaplus.shueisha.co.jp/titles/' + div.querySelector('.AllTitle-module_image_JIEI9').src.split('/title/')[1].split('/')[0].toLowerCase().replaceAll(' ', '-'),
            });
         });
     

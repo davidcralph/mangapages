@@ -27,7 +27,8 @@ module.exports = async () => {
             titles.forEach(title => {
                array.push({
                   title: title.innerText,
-                  site: 'azuki'
+                  site: 'azuki',
+                  url: 'https://www.azuki.co/series/' + title.innerText.toLowerCase().replaceAll(' ', '-')
                });
             });
             return array;

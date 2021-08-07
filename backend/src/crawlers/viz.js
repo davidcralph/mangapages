@@ -8,7 +8,8 @@ module.exports = async () => {
     object.forEach(item => {
         newArray.push({
             title: item.title,
-            site: 'viz'
+            site: 'viz',
+            url: 'https://www.viz.com/' + item.title.toLowerCase().replaceAll(' ', '-')
         });
     });
     return newArray;

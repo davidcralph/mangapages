@@ -6,7 +6,8 @@ module.exports = async () => {
     object.data.forEach(item => {
         newArray.push({
             title: item.title_name,
-            site: 'netcomics'
+            site: 'netcomics',
+            url: 'https://www.netcomics.com/us/comic/' + item.title_name.toLowerCase().replaceAll(' ', '-')
         });
     });
     return newArray;

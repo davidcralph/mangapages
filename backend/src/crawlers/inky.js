@@ -15,7 +15,8 @@ module.exports = async () => {
         object.forEach(item => {
             newArray.push({
                 title: item.title,
-                site: 'inky'
+                site: 'inky',
+                url: 'https://www.nintendo.com/games/detail/inkypen-switch/'
             });
         });
         count++;

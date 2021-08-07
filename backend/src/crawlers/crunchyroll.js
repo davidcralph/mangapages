@@ -19,7 +19,8 @@ module.exports = async () => {
         const text = $(title).text();
         newArray.push({
             title: text.replace('\\n', '').trim(),
-            site: 'crunchyroll'
+            site: 'crunchyroll',
+            url: 'https://www.crunchyroll.com/comics/manga/' + text.replace('\\n', '').toLowerCase().trim() + '/volumes'
         });
     });
 
