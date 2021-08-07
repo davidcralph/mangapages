@@ -13,6 +13,7 @@ I built Manga Pages to solve the issue of finding which legal service provides a
 
 ## Supported Websites
 * [Azuki](https://www.azuki.co/)
+* [BOOK☆WALKER Global](https://global.bookwalker.jp/)
 * [Crunchyroll](https://www.crunchyroll.com)
 * [Inky Pen](https://inky-pen.com)
 * [MangaPlus](https://mangaplus.shueisha.co.jp/updates)
@@ -26,7 +27,7 @@ I built Manga Pages to solve the issue of finding which legal service provides a
 * Support for multiple regions (currently only been testing United Kingdom but content may be available elsewhere)
 * PWA (Progressive-Web-App) support
 * Developer API
-* Checkbox for only showing free websites
+* Checkbox for only showing free websites/subscription services/paid ebooks
 * List services that provide physical copies
 * Support for more than just manga
 

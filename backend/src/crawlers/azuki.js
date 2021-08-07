@@ -14,9 +14,10 @@ module.exports = async () => {
     let currentPages = 4;
     let newArray = [];
 
+    const page = await browser.newPage();
+
     for (let i = 0; i < currentPages; i++) {
-        sleep();
-        const page = await browser.newPage();
+        await sleep();
         await page.goto('https://www.azuki.co/series/' + (i + 1));
 
         const list = await page.evaluate(() => {

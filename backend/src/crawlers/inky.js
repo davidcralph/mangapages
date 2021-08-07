@@ -9,7 +9,7 @@ module.exports = async () => {
     let newArray = [];
     sleep();
     for (let i = 0; i < data.totalPages; i++) {
-        sleep();
+        await sleep();
         const data = await (await fetch(`https://inky-pen.com/catalog/get?page=${count}&typeID=2`, { headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/92.0.4515.107 Safari/537.36 Edg/92.0.902.62'}})).json();
         const object = data.viewModels;
         object.forEach(item => {
