@@ -7,7 +7,8 @@ puppeteer.use(StealthPlugin());
 puppeteer.use(BlockResourcesPlugin(new Set(['image', 'stylesheet', 'script', 'font'])));
 
 module.exports = async () => {
-    // azuki has no api, unfortunately
+    // bookwalker also has no api, unfortunately
+    // it also has 40 pages! do you have any idea how long it takes to load all this?
     const browser = await puppeteer.launch();
 
     // todo: automate this

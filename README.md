@@ -14,9 +14,11 @@ I built Manga Pages to solve the issue of finding which legal service provides a
 ## Supported Websites
 * [Azuki](https://www.azuki.co/)
 * [BOOK☆WALKER Global](https://global.bookwalker.jp/)
+* [Comic Walker](https://comic-walker.com)
 * [Crunchyroll](https://www.crunchyroll.com)
 * [Inky Pen](https://inky-pen.com)
 * [j-novel club](https://j-novel.club)
+* [Manga Planet](https://read.mangaplanet.com)
 * [MangaPlus](https://mangaplus.shueisha.co.jp/updates)
 * [NETCOMICS](https://www.netcomics.com/)
 * [VIZ](https://www.viz.com)
