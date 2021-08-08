@@ -35,7 +35,7 @@ module.exports = class Server {
 
             files.forEach(file => {
                 require(`../routes/${file}`)(this);
-                this.log.info('Route ' + file + ' added');
+                this.log.info('Route ' + file + ' registered');
             });
         });
     }
