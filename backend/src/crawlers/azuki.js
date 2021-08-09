@@ -28,7 +28,7 @@ module.exports = async () => {
                array.push({
                   title: title.innerText,
                   site: 'azuki',
-                  url: 'https://www.azuki.co/series/' + title.innerText.toLowerCase().replaceAll(' ', '-')
+                  url: 'https://www.azuki.co/series/' + title.innerText.toLowerCase().replaceAll(' ', '-').replace(/[^a-zA-Z ]/g, '')
                });
             });
             return array;

@@ -3,7 +3,7 @@ export default function Footer() {
     <footer className='footer'>
       <div className='content has-text-centered'>
         <p>
-          <strong>Manga Pages</strong> created by <a href='https://davidjcralph.co.uk'>David Ralph</a>. Source available on <a href='https://github.com/davidjcralph/mangapages'>GitHub</a>. Images and text are owned by their respective owners.
+          <strong><a href='https://github.com/davidjcralph/mangapages'>Manga Pages</a></strong> created by <a href='https://davidjcralph.co.uk'>David Ralph</a>. <br/>Header image by <a href='https://unsplash.com/photos/KKugFbEI2FU'>Martijn Baudoin from Unsplash</a>. Logos and titles are owned by their respective owners.
         </p>
       </div>
     </footer>

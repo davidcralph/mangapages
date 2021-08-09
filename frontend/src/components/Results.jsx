@@ -28,7 +28,7 @@ export default function MangaResults(props) {
               <span>{manga.title}</span>
               <div className='wheretoview'>
                 <a href={manga.url} target='_blank' rel='noopener noreferrer'>
-                  <img src={Constants.CDN_URL + '/logos/' + manga.site + '.png'} alt={manga.site + ' icon'}/>
+                  <img src={Constants.CDN_URL + '/logos/' + manga.site + '.png'} alt={manga.site + ' icon'} title={manga.site.charAt(0).toUpperCase()  + manga.site.slice(1)}/>
                 </a>
               </div>
               <br/>

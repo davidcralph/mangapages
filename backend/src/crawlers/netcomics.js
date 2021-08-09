@@ -7,7 +7,7 @@ module.exports = async (ua) => {
         newArray.push({
             title: item.title_name,
             site: 'netcomics',
-            url: 'https://www.netcomics.com/us/comic/' + item.title_name.toLowerCase().replaceAll(' ', '-')
+            url: 'https://www.netcomics.com/us/comic/' + item.title_name.toLowerCase().replaceAll(' ', '-').replace(/[^a-zA-Z ]/g, '')
         });
     });
     return newArray;
