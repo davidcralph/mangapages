@@ -6,10 +6,11 @@ module.exports = async (ua) => {
     const object = JSON.parse(data.split('suggestions = ')[1].replaceAll(';',''));
     let newArray = [];
     object.forEach(async item => {
-        let url = 'https://www.viz.com/' + item.title.toLowerCase().replaceAll(' ', '-');
+        const slug = item.title.toLowerCase().replaceAll(' ', '-');
+        let url = 'https://www.viz.com/' + slug;
         // viz site sucks so we have to manually get the url for some things
-        if (!item.title.match(/^[0-9a-z]+$/)) {
-            url = '/viz/' + url;
+        if (!item.title.replaceAll(' ', '').match(/^[0-9a-z]+$/)) {
+            url = '/viz/' + slug;
         }
 
         newArray.push({
