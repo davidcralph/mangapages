@@ -40,7 +40,8 @@ The backend is currently not opensource and most likely won't be for some time d
 [
     {
         "title": "Hunter x Hunter",
-        "site": "viz"
+        "site": "viz",
+        "url": "https://www.viz.com/hunter-x-hunter" // depending on the site, this may be different and you will need custom code!
     }
 ]
 ```
