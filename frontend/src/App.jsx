@@ -62,7 +62,7 @@ export default class App extends React.PureComponent {
     return (
       <>
         <section className='hero is-info is-large header-image'>
-          <Navbar/>
+          <Navbar resetSearch={() => this.onSearch()}/>
           <div className='hero-body'>
             <div className='container has-text-centered'>
               <h1 className='title'>Search for a manga...</h1>

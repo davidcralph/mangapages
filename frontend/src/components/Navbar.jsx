@@ -39,7 +39,7 @@ export default class Navbar extends React.PureComponent {
         <nav className='navbar'>
           <div className='container'>
             <div className='navbar-brand'>
-              <a className='navbar-item logo'>
+              <a className='navbar-item logo' onClick={() => this.props.resetSearch()}>
                 📖 Manga Pages
               </a>
               <span className='navbar-burger' data-target='navbarmobile'>
