@@ -6,6 +6,5 @@ node_modules/
 # Files
 *.log
 yarn.lock
-config.json
 crawlinterval.txt
 package-lock.json
