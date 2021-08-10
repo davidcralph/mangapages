@@ -14,5 +14,6 @@ module.exports = async (req, res) => {
     });
   }
 
+  res.setHeader('Access-Control-Allow-Origin', '*');
   return res.status(200).send(data.sort(() => Math.random() - 0.5).slice(-4));
 };

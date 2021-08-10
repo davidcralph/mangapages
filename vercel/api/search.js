@@ -19,5 +19,6 @@ module.exports = async (req, res) => {
     message: 'input query required'
   };
 
+  res.setHeader('Access-Control-Allow-Origin', '*');
   return res.status(200).send(mangaResults.slice(0, 300));
 };
