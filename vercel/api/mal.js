@@ -1,5 +1,5 @@
 const config = require('../config.json');
-const data = require('../data.json');
+const fetch = require('node-fetch');
 
 const rateLimit = require('lambda-rate-limiter')({
   interval: config.ratelimit_time * 1000
@@ -14,5 +14,13 @@ module.exports = async (req, res) => {
     });
   }
 
-  return res.status(200).send(data.sort(() => Math.random() - 0.5).slice(-4));
+  if (!req.query.slug) {
+    return res.status(401).send({
+      message: 'Input param required'
+    });
+  }
+
+  const data = await (await fetch(`https://myanimelist.net/search/prefix.json?type=manga&keyword=${req.query.slug}`)).json();
+
+  return res.redirect(data.categories[0].items[0].url, 302);
 };

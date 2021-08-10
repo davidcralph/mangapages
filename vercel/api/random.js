@@ -7,7 +7,7 @@ const rateLimit = require('lambda-rate-limiter')({
 
 module.exports = async (req, res) => {
   try {
-    await rateLimit(50, req.headers['x-real-ip']);
+    await rateLimit(100, req.headers['x-real-ip']);
   } catch (error) {
     return res.status(429).send({ 
       message: 'Too many requests' 
