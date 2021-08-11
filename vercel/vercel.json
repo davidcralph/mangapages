@@ -19,6 +19,10 @@
     {
       "source": "/viz/:slug",
       "destination": "/api/viz?slug=:slug"
+    },
+    { 
+      "source": "/(.*)", 
+      "destination": "/api/404" 
     }
   ]
 }
