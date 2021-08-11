@@ -14,7 +14,6 @@ I built Manga Pages to solve the issue of finding which legal service provides a
 ## Supported Websites
 * [Azuki](https://www.azuki.co/)
 * [BOOK☆WALKER Global](https://global.bookwalker.jp/)
-* [Comic Walker](https://comic-walker.com)
 * [Crunchyroll](https://www.crunchyroll.com)
 * [Inky Pen](https://inky-pen.com)
 * [j-novel club](https://j-novel.club)
@@ -35,7 +34,7 @@ I built Manga Pages to solve the issue of finding which legal service provides a
 * Support for more than just manga
 
 ## Notice
-The backend is currently not opensource and most likely won't be for some time due (it's a bit of a mess!). If you wish to make your own backend, all you really need is a ``/random`` and ``/search`` route that returns an array like this:
+The backend is currently not opensource and most likely won't be for some time (it's a bit of a mess!). If you wish to make your own backend, all you really need is a ``/random`` and ``/search`` route that returns an array like this:
 ```json
 [
     {
