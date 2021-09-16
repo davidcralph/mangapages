@@ -1,6 +1,7 @@
 const config = require('../config.json');
 const fetch = require('node-fetch');
 const cheerio = require('cheerio');
+const isbot = require('isbot');
 const ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.77 Safari/537.36';
 
 const rateLimit = require('lambda-rate-limiter')({
@@ -8,6 +9,10 @@ const rateLimit = require('lambda-rate-limiter')({
 }).check;
 
 module.exports = async (req, res) => {
+  if (isbot(req.headers['x-real-ip'])) {
+    return res.status(403).send('Forbidden');
+  }
+
   try {
     await rateLimit(50, req.headers['x-real-ip']);
   } catch (error) {

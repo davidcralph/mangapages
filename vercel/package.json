@@ -1,6 +1,7 @@
 {
   "dependencies": {
     "cheerio": "^1.0.0-rc.10",
+    "isbot": "^3.3.3",
     "lambda-rate-limiter": "^3.0.0",
     "match-sorter": "^6.3.0",
     "node-fetch": "^2.6.1"
