@@ -1,7 +1,12 @@
 const fetch = require('node-fetch');
 
-module.exports = async (ua) => {
-    const object = await (await fetch('https://api.j-novel.club/api/mangaSeries', { headers: { 'user-agent': ua }})).json();
+module.exports = async (ua, novel) => {
+    let url = 'https://api.j-novel.club/api/mangaSeries';
+    if (novel === true) {
+        url = 'https://api.j-novel.club/api/series';
+    }
+
+    const object = await (await fetch(url, { headers: { 'user-agent': ua }})).json();
     let newArray = [];
     object.forEach(item => {
         newArray.push({

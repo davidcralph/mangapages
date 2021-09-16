@@ -1,5 +1,6 @@
 const config = require('../config.json');
 const data = require('../data.json');
+const dataLightNovel = require('./dataLightNovel.json');
 const { matchSorter } = require('match-sorter');
 
 const rateLimit = require('lambda-rate-limiter')({
@@ -15,7 +16,12 @@ module.exports = async (req, res) => {
     });
   }
 
-  const mangaResults = req.query.input ? matchSorter(data, req.query.input, { keys: ['title', 'site'], threshold: matchSorter.rankings.WORD_STARTS_WITH }) : {
+  let use = data;
+  if (req.query.type === 'lightnovel') { 
+    use = dataLightNovel;
+  }
+
+  const mangaResults = req.query.input ? matchSorter(use, req.query.input, { keys: ['title', 'site'], threshold: matchSorter.rankings.WORD_STARTS_WITH }) : {
     message: 'input query required'
   };
 
