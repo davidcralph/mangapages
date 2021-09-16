@@ -1,6 +1,6 @@
 const config = require('../config.json');
 const data = require('../data.json');
-const dataLightNovel = require('./dataLightNovel.json');
+const dataLightNovel = require('../dataLightNovel.json');
 const { matchSorter } = require('match-sorter');
 
 const rateLimit = require('lambda-rate-limiter')({

@@ -1,6 +1,6 @@
 const config = require('../config.json');
 const data = require('../data.json');
-const dataLightNovel = require('./dataLightNovel.json');
+const dataLightNovel = require('../dataLightNovel.json');
 
 const rateLimit = require('lambda-rate-limiter')({
   interval: config.ratelimit_time * 1000
