@@ -10,7 +10,7 @@ const rateLimit = require('lambda-rate-limiter')({
 
 module.exports = async (req, res) => {
   if (isbot(req.headers['x-real-ip'])) {
-   return res.status(403).send('Forbidden');
+    return res.status(403).send('Forbidden');
   }
 
   try {
