@@ -1,6 +1,6 @@
 const fs = require('fs');
 
-const jNovel = require('../crawlers/j-novel.js');
+const jNovel = require('../crawlers/renta.js');
 
 const doStuff = async () => {
     let newArray = [];
