@@ -1,6 +1,8 @@
 const config = require('../config.json');
 const data = require('../data.json');
 const dataLightNovel = require('../dataLightNovel.json');
+const dataManhwa = require('../dataManhwa.json');
+const dataManhua = require('../dataManhua.json');
 const { matchSorter } = require('match-sorter');
 const isbot = require('isbot');
 
@@ -22,8 +24,18 @@ module.exports = async (req, res) => {
   }
 
   let use = data;
-  if (req.query.type === 'lightnovel') { 
-    use = dataLightNovel;
+  switch (req.query.type) {
+    case 'lightnovel':
+      use = dataLightNovel;
+      break;
+    case 'manhwa':
+      use = dataManhwa;
+      break;
+    case 'manhua':
+      use = dataManhua;
+      break;
+    default:
+      break;
   }
 
   const mangaResults = req.query.input ? matchSorter(use, req.query.input, { keys: ['title', 'site'], threshold: matchSorter.rankings.WORD_STARTS_WITH }) : {

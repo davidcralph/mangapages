@@ -1,6 +1,8 @@
 const config = require('../config.json');
 const data = require('../data.json');
 const dataLightNovel = require('../dataLightNovel.json');
+const dataManhwa = require('../dataManhwa.json');
+const dataManhua = require('../dataManhua.json');
 
 const rateLimit = require('lambda-rate-limiter')({
   interval: config.ratelimit_time * 1000
@@ -16,8 +18,18 @@ module.exports = async (req, res) => {
   }
 
   let use = data;
-  if (req.query.type === 'lightnovel') { 
-    use = dataLightNovel;
+  switch (req.query.type) {
+    case 'lightnovel':
+      use = dataLightNovel;
+      break;
+    case 'manhwa':
+      use = dataManhwa;
+      break;
+    case 'manhua':
+      use = dataManhua;
+      break;
+    default:
+      break;
   }
 
   res.setHeader('Access-Control-Allow-Origin', '*');
