@@ -12,7 +12,15 @@ puppeteer.use(
 );
 
 export function launch() {
-  return puppeteer.launch();
+  return puppeteer.launch({
+    ...(process.env.PUPPETEER_EXECUTABLE_PATH && {
+      executablePath: process.env.PUPPETEER_EXECUTABLE_PATH,
+    }),
+    // linux ci runners (e.g. ubuntu 24.04 on github actions) restrict chrome's sandbox
+    ...(process.env.CI && {
+      args: ['--no-sandbox', '--disable-setuid-sandbox'],
+    }),
+  });
 }
 
 // for sites with numbered pages, runs scrape on each page and joins the results

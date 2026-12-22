@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 // bookwalker is disabled for now, its catalogue moved to bookwalker.com behind a cloudflare bot check
 // import bookwalker from './crawlers/bookwalker.js';
@@ -48,6 +48,9 @@ if (!existsSync(OUTPUT)) {
 
 // optionally only crawl some sites, e.g. bun crawl viz toomics
 const only = process.argv.slice(2);
+let attempted = 0;
+let succeeded = 0;
+const summary = [];
 
 for (const [file, crawlers] of Object.entries(TYPES)) {
   const existing = readExisting(file);
@@ -59,6 +62,7 @@ for (const [file, crawlers] of Object.entries(TYPES)) {
       continue;
     }
 
+    attempted++;
     try {
       const results = (await crawl()).filter((title) => title.title && title.url);
       if (results.length === 0) {
@@ -66,15 +70,45 @@ for (const [file, crawlers] of Object.entries(TYPES)) {
       }
 
       titles = titles.concat(results);
+      succeeded++;
+      summary.push({ file, site, ok: true, count: results.length });
       console.info(`${file}: ${site} found ${results.length} titles`);
     } catch (error) {
       // keep what we had before rather than losing the whole site
       const old = existing.filter((title) => title.site === site);
       titles = titles.concat(old);
+      summary.push({ file, site, ok: false, count: old.length, error: error.message });
       console.error(`${file}: ${site} failed (${error.message}), kept ${old.length} old titles`);
+      if (process.env.GITHUB_ACTIONS) {
+        console.log(
+          `::warning::${file}: ${site} failed (${error.message}), kept ${old.length} old titles`,
+        );
+      }
     }
   }
 
   writeFileSync(new URL(file, OUTPUT), JSON.stringify(titles));
   console.info(`${file}: wrote ${titles.length} titles`);
+}
+
+if (process.env.GITHUB_STEP_SUMMARY && summary.length > 0) {
+  const rows = summary.map((entry) => {
+    const status = entry.ok ? 'OK' : 'Failed (kept old)';
+    const error = entry.error ? entry.error.replaceAll('|', '\\|').replaceAll('\n', ' ') : '';
+    return `| ${entry.file} | ${entry.site} | ${status} | ${entry.count} | ${error} |`;
+  });
+  const markdown = [
+    '### Crawl Summary',
+    '',
+    '| File | Site | Status | Titles | Error |',
+    '| --- | --- | --- | ---: | --- |',
+    ...rows,
+    '',
+  ].join('\n');
+  appendFileSync(process.env.GITHUB_STEP_SUMMARY, markdown);
+}
+
+if (attempted > 0 && succeeded === 0) {
+  console.error('All crawlers failed, aborting.');
+  process.exit(1);
 }

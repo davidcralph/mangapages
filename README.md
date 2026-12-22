@@ -40,6 +40,8 @@ bun dev:frontend
 
 Deploy the API with `bun --filter backend deploy` (data is bundled into the Worker). Deploy the frontend by building `frontend/dist` to Cloudflare Pages.
 
+The `.github/workflows/crawl.yml` workflow runs the crawler weekly on GitHub Actions, stores the generated JSON files on the `data` branch (so failing sites keep their previous titles), and redeploys the Worker using the `CLOUDFLARE_API_TOKEN` repository secret (plus optional `CLOUDFLARE_ACCOUNT_ID`).
+
 ## Resources Used
 [yattatachi's legal online manga sites list](https://yattatachi.com/legal-online-manga-sites)
 

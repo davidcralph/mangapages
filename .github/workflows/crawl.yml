@@ -1,0 +1,100 @@
+name: Weekly Crawl & Deploy
+
+on:
+  schedule:
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+    inputs:
+      sites:
+        description: 'Optional space-separated site IDs to crawl (leave empty for all)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crawl
+  cancel-in-progress: false
+
+jobs:
+  crawl-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+        run: bun install --frozen-lockfile
+
+      - name: Configure Chrome for Puppeteer
+        run: |
+          CHROME_PATH="$(command -v google-chrome-stable || command -v google-chrome || true)"
+          if [ -n "$CHROME_PATH" ]; then
+            echo "Using pre-installed Chrome at $CHROME_PATH"
+            echo "PUPPETEER_EXECUTABLE_PATH=$CHROME_PATH" >> "$GITHUB_ENV"
+          else
+            echo "No pre-installed Chrome found, installing via Puppeteer"
+            bunx puppeteer browsers install chrome
+          fi
+
+      - name: Restore previous crawl data
+        run: |
+          mkdir -p backend/src/data
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch --depth=1 origin data
+            git archive origin/data | tar -x -C backend/src/data
+          else
+            echo "No data branch found yet; starting fresh."
+          fi
+
+      - name: Run crawler
+        env:
+          CRAWL_SITES: ${{ inputs.sites }}
+        run: |
+          set -f
+          if [ -n "$CRAWL_SITES" ]; then
+            bun crawl $CRAWL_SITES
+          else
+            bun crawl
+          fi
+
+      - name: Save crawl data to data branch
+        run: |
+          DATA_DIR="$(mktemp -d)"
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch --depth=1 origin data
+            git worktree add -B data "$DATA_DIR" FETCH_HEAD
+          else
+            git worktree add --orphan -b data "$DATA_DIR"
+          fi
+          rm -f "$DATA_DIR"/*.json
+          cp backend/src/data/*.json "$DATA_DIR"/
+          cd "$DATA_DIR"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update crawled data ($(date -u +%Y-%m-%d))"
+            git push origin data
+          else
+            echo "No data changes to commit."
+          fi
+
+      - name: Deploy backend worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            unset CLOUDFLARE_ACCOUNT_ID
+          fi
+          bun --filter backend deploy
